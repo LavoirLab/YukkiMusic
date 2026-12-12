@@ -80,6 +80,7 @@ func (r *Room) Play(t *state.Track, path string, force ...bool) error {
 	r.player.updatedAt = time.Now().Unix()
 	r.mu.Unlock()
 
+	touch(path)
 	err := r.play()
 	if err != nil {
 		r.mu.Lock()

@@ -31,11 +31,7 @@ import (
 	state "yukkimusic/internal/core/models"
 )
 
-var (
-	ErrRoomDestroyed = errors.New("room destroyed")
-
-	FileCacheDuration = 1 * time.Minute
-)
+var ErrRoomDestroyed = errors.New("room destroyed")
 
 // Registry holds every live room, keyed by the room's chat id.
 type Registry struct {
@@ -92,7 +88,6 @@ func (reg *Registry) Delete(chatID int64) bool {
 	delete(reg.rooms, chatID)
 	reg.mu.Unlock()
 
-	room.cleanupFile()
 	room.Stop()
 	room.destroyed.Store(true)
 	return true

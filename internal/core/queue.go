@@ -179,8 +179,6 @@ func (r *Room) NextTrack() *state.Track {
 		return r.player.track
 	}
 
-	r.releaseFile()
-
 	next := r.queue.pop()
 	if next == nil {
 		return nil
